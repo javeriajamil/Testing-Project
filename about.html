@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="Meet Javeria, an independent graphic designer creating thoughtful visual identities and design for growing brands.">
+  <title>About — Javeria Graphics Designer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f5f0;
+      --ink: #171815;
+      --muted: #73756d;
+      --line: #dedfd7;
+      --blue: #3849e8;
+      --lime: #d7f36a;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --page: min(1200px, calc(100% - 96px));
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: var(--lime); color: var(--ink); }
+    .wrap { width: var(--page); margin-inline: auto; }
+    .topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .wordmark { display: flex; flex-direction: column; gap: 4px; font-size: 19px; font-weight: 800; letter-spacing: -.06em; line-height: .9; }
+    .wordmark span { color: var(--blue); font-size: 8px; letter-spacing: .12em; text-transform: uppercase; }
+    .nav { display: flex; align-items: center; gap: 30px; }
+    .nav a, .eyebrow { font-size: 11px; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
+    .nav a { transition: color .2s ease; }
+    .nav a:hover, .nav a[aria-current="page"] { color: var(--blue); }
+    .nav .nav-contact { padding: 12px 17px; border: 1px solid var(--ink); border-radius: 99px; }
+    .menu-toggle { display: none; border: 0; background: none; color: var(--ink); cursor: pointer; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .eyebrow { color: var(--muted); }
+    .intro { min-height: 490px; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 70px; padding-block: 74px; }
+    h1 { max-width: 700px; margin: 21px 0; font-size: clamp(58px, 8vw, 100px); font-weight: 600; line-height: .92; letter-spacing: -.09em; }
+    h1 em, h2 em { color: var(--blue); font-family: var(--serif); font-weight: 400; }
+    .lead { max-width: 500px; color: #55574f; font-size: 17px; line-height: 1.75; }
+    .art { position: relative; min-height: 330px; display: grid; place-items: center; }
+    .orbit { position: absolute; width: min(100%, 340px); aspect-ratio: 1; border: 1px solid #d5d7ce; border-radius: 50%; }
+    .orbit::before, .orbit::after { position: absolute; inset: 14%; border: 1px solid #d5d7ce; border-radius: 50%; content: ""; }
+    .orbit::after { inset: 29%; }
+    .tile { position: relative; width: 205px; aspect-ratio: 1; display: grid; place-items: center; background: var(--lime); color: var(--blue); font-family: var(--serif); font-size: 120px; transform: rotate(7deg); box-shadow: 14px 15px 0 var(--ink); }
+    .tag { position: absolute; right: 3px; bottom: 30px; padding: 12px 15px; background: var(--blue); color: white; font-size: 9px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; transform: rotate(-5deg); }
+    .story { padding-block: 79px; border-top: 1px solid var(--line); }
+    .story-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 12%; }
+    h2 { margin: 15px 0 0; font-size: clamp(40px, 5vw, 63px); font-weight: 550; line-height: .98; letter-spacing: -.075em; }
+    .story-copy { max-width: 630px; }
+    .story-copy p { margin: 0 0 20px; color: #55574f; font-size: 16px; line-height: 1.8; }
+    .story-copy strong { color: var(--ink); }
+    .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 56px; }
+    .value { min-height: 170px; padding: 22px; border: 1px solid var(--line); }
+    .value span { color: var(--blue); font-family: var(--serif); font-size: 20px; font-style: italic; }
+    .value h3 { margin: 27px 0 8px; font-size: 16px; letter-spacing: -.04em; }
+    .value p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .cta { display: flex; align-items: end; justify-content: space-between; gap: 30px; padding-block: 76px; border-top: 1px solid var(--line); }
+    .cta h2 { font-size: clamp(42px, 6vw, 70px); }
+    .button { display: inline-flex; align-items: center; gap: 18px; min-height: 50px; padding: 0 20px; border: 1px solid var(--ink); border-radius: 99px; background: var(--ink); color: white; font-size: 12px; font-weight: 650; transition: background .2s ease; }
+    .button:hover { background: var(--blue); border-color: var(--blue); }
+    .footer { display: flex; justify-content: space-between; gap: 20px; padding-block: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer a:hover { color: var(--blue); }
+    @media (max-width: 760px) {
+      :root { --page: min(100% - 40px, 560px); }
+      .topbar { height: 70px; }
+      .menu-toggle { display: block; }
+      .nav { position: absolute; z-index: 5; top: 69px; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 20px 20px; border-bottom: 1px solid var(--line); background: var(--paper); }
+      .nav.is-open { display: flex; }
+      .nav a { padding: 14px 0; }
+      .nav .nav-contact { align-self: flex-start; margin-top: 7px; padding: 12px 17px; }
+      .intro { min-height: auto; grid-template-columns: 1fr; gap: 5px; padding-block: 65px 40px; }
+      h1 { font-size: clamp(60px, 14vw, 90px); }
+      .lead { font-size: 15px; }
+      .art { min-height: 290px; }
+      .orbit { width: 280px; }
+      .tile { width: 175px; font-size: 100px; }
+      .story { padding-block: 62px; }
+      .story-grid { grid-template-columns: 1fr; gap: 28px; }
+      .story-copy p { font-size: 15px; }
+      .values { grid-template-columns: 1fr; gap: 10px; margin-top: 38px; }
+      .value { min-height: 145px; }
+      .value h3 { margin-top: 18px; }
+      .cta { align-items: start; flex-direction: column; padding-block: 62px; }
+    }
+    @media (max-width: 420px) {
+      :root { --page: calc(100% - 32px); }
+      .footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="wordmark" href="index.html" aria-label="Javeria Graphics Designer home">Javeria<span>Graphics Designer</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#work">Work</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="services.html">Services</a>
+      <a class="nav-contact" href="index.html#contact">Let's talk ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="wrap intro">
+      <div>
+        <div class="eyebrow">A little about me</div>
+        <h1>Design with purpose.<br><em>Personality, always.</em></h1>
+        <p class="lead">I’m Javeria, an independent graphic designer helping good ideas find their visual voice. I make thoughtful, distinctive design for people building something they believe in.</p>
+      </div>
+      <div class="art" role="img" aria-label="Abstract lime and blue graphic artwork">
+        <div class="orbit"></div>
+        <div class="tile" aria-hidden="true">✳</div>
+        <span class="tag">Curious by design</span>
+      </div>
+    </section>
+    <section class="wrap story">
+      <div class="story-grid">
+        <div>
+          <div class="eyebrow">My approach</div>
+          <h2>Good work starts with a good <em>conversation.</em></h2>
+        </div>
+        <div class="story-copy">
+          <p>I believe design should do more than look good. It should tell your story clearly, make people feel something, and help your brand show up with confidence.</p>
+          <p>I work collaboratively from the first questions to the finishing details—bringing curiosity, care, and a sharp eye to every project. The result is design that feels considered, memorable, and true to you.</p>
+          <p>Whether you’re starting fresh or ready for a change, I’d love to hear what you’re making.</p>
+        </div>
+      </div>
+      <div class="values">
+        <article class="value"><span>01</span><h3>Listen first</h3><p>Your goals, audience, and point of view are where every good project begins.</p></article>
+        <article class="value"><span>02</span><h3>Think it through</h3><p>Every choice has a reason—from the big idea to the smallest detail.</p></article>
+        <article class="value"><span>03</span><h3>Make it matter</h3><p>Distinctive design should work in the real world and feel like you.</p></article>
+      </div>
+    </section>
+    <section class="wrap cta">
+      <div><div class="eyebrow">Have a project in mind?</div><h2>Let’s make<br>something <em>good.</em></h2></div>
+      <a class="button" href="services.html">Explore services <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>© 2026 Javeria Graphics Designer. Made with intention.</span>
+    <div class="footer-links"><a href="mailto:hello@example.com">Email</a><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="index.html">Home</a></div>
+  </footer>
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const siteNav = document.querySelector("#site-nav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      siteNav.classList.toggle("is-open", !isOpen);
+    });
+
+    siteNav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuToggle.setAttribute("aria-expanded", "false");
+        siteNav.classList.remove("is-open");
+      }
+    });
+  </script>
+</body>
+</html>

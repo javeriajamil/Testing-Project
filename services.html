@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="Explore graphic design services from Javeria, including brand identity, print and packaging, and digital design.">
+  <title>Services — Javeria Graphics Designer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f5f0;
+      --ink: #171815;
+      --muted: #73756d;
+      --line: #dedfd7;
+      --blue: #3849e8;
+      --lime: #d7f36a;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --page: min(1200px, calc(100% - 96px));
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: var(--lime); color: var(--ink); }
+    .wrap { width: var(--page); margin-inline: auto; }
+    .topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .wordmark { display: flex; flex-direction: column; gap: 4px; font-size: 19px; font-weight: 800; letter-spacing: -.06em; line-height: .9; }
+    .wordmark span { color: var(--blue); font-size: 8px; letter-spacing: .12em; text-transform: uppercase; }
+    .nav { display: flex; align-items: center; gap: 30px; }
+    .nav a, .eyebrow { font-size: 11px; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
+    .nav a { transition: color .2s ease; }
+    .nav a:hover, .nav a[aria-current="page"] { color: var(--blue); }
+    .nav .nav-contact { padding: 12px 17px; border: 1px solid var(--ink); border-radius: 99px; }
+    .menu-toggle { display: none; border: 0; background: none; color: var(--ink); cursor: pointer; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .eyebrow { color: var(--muted); }
+    .intro { padding-block: 84px 71px; }
+    h1 { max-width: 860px; margin: 20px 0 22px; font-size: clamp(58px, 8vw, 100px); font-weight: 600; line-height: .92; letter-spacing: -.09em; }
+    h1 em, h2 em { color: var(--blue); font-family: var(--serif); font-weight: 400; }
+    .lead { max-width: 600px; margin: 0; color: #55574f; font-size: 16px; line-height: 1.75; }
+    .services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding-bottom: 90px; }
+    .service { position: relative; min-height: 270px; padding: 27px; border: 1px solid var(--line); }
+    .service:nth-child(2) { background: #e8a64d; border-color: #e8a64d; }
+    .service:nth-child(3) { background: #d7f36a; border-color: #d7f36a; }
+    .service:nth-child(4) { background: #3849e8; border-color: #3849e8; color: white; }
+    .number { color: var(--blue); font-family: var(--serif); font-size: 20px; font-style: italic; }
+    .service:nth-child(2) .number, .service:nth-child(3) .number { color: var(--ink); }
+    .service:nth-child(4) .number { color: var(--lime); }
+    .service h2 { margin: 62px 0 12px; font-size: 27px; letter-spacing: -.06em; }
+    .service p { max-width: 440px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .service:nth-child(2) p, .service:nth-child(3) p { color: #454138; }
+    .service:nth-child(4) p { color: #e4e6ff; }
+    .process { padding-block: 77px; border-top: 1px solid var(--line); }
+    .process-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 38px; }
+    h3 { margin: 14px 0 0; font-size: clamp(38px, 5vw, 62px); font-weight: 550; line-height: .98; letter-spacing: -.075em; }
+    .process-note { max-width: 280px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+    .step { padding: 22px 24px 0 0; }
+    .step + .step { padding-left: 24px; border-left: 1px solid var(--line); }
+    .step span { color: var(--blue); font-family: var(--serif); font-size: 18px; font-style: italic; }
+    .step h4 { margin: 24px 0 9px; font-size: 16px; }
+    .step p { max-width: 290px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .cta { display: flex; align-items: end; justify-content: space-between; gap: 30px; padding-block: 78px; border-top: 1px solid var(--line); }
+    .cta h3 { font-size: clamp(42px, 6vw, 70px); }
+    .button { display: inline-flex; align-items: center; gap: 18px; min-height: 50px; padding: 0 20px; border: 1px solid var(--ink); border-radius: 99px; background: var(--ink); color: white; font-size: 12px; font-weight: 650; transition: background .2s ease; }
+    .button:hover { background: var(--blue); border-color: var(--blue); }
+    .footer { display: flex; justify-content: space-between; gap: 20px; padding-block: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer a:hover { color: var(--blue); }
+    @media (max-width: 760px) {
+      :root { --page: min(100% - 40px, 560px); }
+      .topbar { height: 70px; }
+      .menu-toggle { display: block; }
+      .nav { position: absolute; z-index: 5; top: 69px; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 20px 20px; border-bottom: 1px solid var(--line); background: var(--paper); }
+      .nav.is-open { display: flex; }
+      .nav a { padding: 14px 0; }
+      .nav .nav-contact { align-self: flex-start; margin-top: 7px; padding: 12px 17px; }
+      .intro { padding-block: 65px 48px; }
+      h1 { font-size: clamp(59px, 13vw, 88px); }
+      .lead { font-size: 15px; }
+      .services { grid-template-columns: 1fr; gap: 10px; padding-bottom: 62px; }
+      .service { min-height: 220px; padding: 22px; }
+      .service h2 { margin-top: 45px; }
+      .process { padding-block: 62px; }
+      .process-head { align-items: start; flex-direction: column; }
+      .steps { grid-template-columns: 1fr; }
+      .step, .step + .step { padding: 20px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+      .step h4 { margin-top: 14px; }
+      .cta { align-items: start; flex-direction: column; padding-block: 62px; }
+    }
+    @media (max-width: 420px) {
+      :root { --page: calc(100% - 32px); }
+      .footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="wordmark" href="index.html" aria-label="Javeria Graphics Designer home">Javeria<span>Graphics Designer</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#work">Work</a>
+      <a href="about.html">About</a>
+      <a href="services.html" aria-current="page">Services</a>
+      <a class="nav-contact" href="index.html#contact">Let's talk ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="wrap intro">
+      <div class="eyebrow">What I can help with</div>
+      <h1>Good ideas deserve <em>great design.</em></h1>
+      <p class="lead">From a first brand idea to the details people remember, I create thoughtful graphic design that helps your business show up clearly and confidently.</p>
+    </section>
+    <section class="wrap services" aria-label="Graphic design services">
+      <article class="service">
+        <span class="number">01</span>
+        <h2>Brand identity</h2>
+        <p>Build a distinct, consistent visual world with logo design, color and type systems, brand guidelines, and the details that make a brand yours.</p>
+      </article>
+      <article class="service">
+        <span class="number">02</span>
+        <h2>Print &amp; packaging</h2>
+        <p>Bring your ideas off-screen with considered packaging, stationery, posters, and printed pieces made to be seen and held.</p>
+      </article>
+      <article class="service">
+        <span class="number">03</span>
+        <h2>Digital &amp; social design</h2>
+        <p>Create a recognizable presence online with campaign graphics, social media templates, web visuals, and digital assets.</p>
+      </article>
+      <article class="service">
+        <span class="number">04</span>
+        <h2>Art direction</h2>
+        <p>Shape the visual story for a launch, campaign, or creative project—from the central idea through to the final look and feel.</p>
+      </article>
+    </section>
+    <section class="wrap process">
+      <div class="process-head">
+        <div><div class="eyebrow">The process</div><h3>Clear steps.<br>Good collaboration.</h3></div>
+        <p class="process-note">Each project is shaped around your goals, with thoughtful communication from start to finish.</p>
+      </div>
+      <div class="steps">
+        <article class="step"><span>01</span><h4>Discover</h4><p>We talk through your idea, audience, goals, and what success looks like.</p></article>
+        <article class="step"><span>02</span><h4>Design</h4><p>I explore the visual direction and develop the concepts we agree on.</p></article>
+        <article class="step"><span>03</span><h4>Deliver</h4><p>You receive polished final files and the assets needed to put your design to work.</p></article>
+      </div>
+    </section>
+    <section class="wrap cta">
+      <div><div class="eyebrow">Ready when you are</div><h3>Let’s talk about<br>your <em>project.</em></h3></div>
+      <a class="button" href="mailto:hello@example.com">Get in touch <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>© 2026 Javeria Graphics Designer. Made with intention.</span>
+    <div class="footer-links"><a href="mailto:hello@example.com">Email</a><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="index.html">Home</a></div>
+  </footer>
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const siteNav = document.querySelector("#site-nav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      siteNav.classList.toggle("is-open", !isOpen);
+    });
+
+    siteNav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuToggle.setAttribute("aria-expanded", "false");
+        siteNav.classList.remove("is-open");
+      }
+    });
+  </script>
+</body>
+</html>
