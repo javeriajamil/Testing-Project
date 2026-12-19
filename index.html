@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="Mira Lane is an independent graphic designer creating thoughtful brand identities, digital design, and art direction.">
+  <title>Mira Lane® — Independent Graphic Designer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f5f0;
+      --ink: #171815;
+      --muted: #73756d;
+      --line: #dedfd7;
+      --blue: #3849e8;
+      --lime: #d7f36a;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --page: min(1200px, calc(100% - 96px));
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    ::selection { background: var(--lime); color: var(--ink); }
+    .wrap { width: var(--page); margin-inline: auto; }
+
+    .topbar {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .wordmark { font-size: 19px; font-weight: 800; letter-spacing: -.08em; }
+    .wordmark span { color: var(--blue); }
+    .nav { display: flex; align-items: center; gap: 38px; }
+    .nav a, .availability, .eyebrow {
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .nav a { transition: color .2s ease; }
+    .nav a:hover, .text-link:hover { color: var(--blue); }
+    .nav .nav-contact {
+      border: 1px solid var(--ink);
+      border-radius: 99px;
+      padding: 12px 17px;
+      transition: background .2s ease, color .2s ease;
+    }
+    .nav .nav-contact:hover { color: var(--paper); background: var(--ink); }
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: none;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      min-height: 610px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 54px;
+      padding-block: 84px 92px;
+    }
+    .availability { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+    .availability::before {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #83a93c; content: "";
+      box-shadow: 0 0 0 4px #83a93c20;
+    }
+    h1 {
+      max-width: 700px;
+      margin: 28px 0 24px;
+      font-size: clamp(58px, 8.3vw, 112px);
+      line-height: .91;
+      letter-spacing: -.09em;
+      font-weight: 600;
+    }
+    h1 em { color: var(--blue); font-family: var(--serif); font-weight: 400; letter-spacing: -.08em; }
+    .hero-copy {
+      max-width: 430px;
+      margin: 0;
+      color: #55574f;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 26px; margin-top: 31px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      min-height: 50px;
+      padding: 0 20px;
+      border: 1px solid var(--ink);
+      border-radius: 99px;
+      background: var(--ink);
+      color: white;
+      font-size: 12px;
+      font-weight: 650;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--blue); border-color: var(--blue); }
+    .button .arrow { font-size: 16px; }
+    .text-link { font-size: 12px; font-weight: 650; transition: color .2s ease; }
+
+    .hero-art {
+      position: relative;
+      min-height: 390px;
+      display: grid;
+      place-items: center;
+    }
+    .orbit {
+      position: absolute;
+      width: min(100%, 410px);
+      aspect-ratio: 1;
+      border: 1px solid #d5d7ce;
+      border-radius: 50%;
+    }
+    .orbit::before, .orbit::after {
+      position: absolute;
+      content: "";
+      border: 1px solid #d5d7ce;
+      border-radius: 50%;
+    }
+    .orbit::before { inset: 12%; }
+    .orbit::after { inset: 25%; }
+    .art-square {
+      position: relative;
+      z-index: 1;
+      width: 240px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: var(--blue);
+      color: var(--lime);
+      transform: rotate(-8deg);
+      box-shadow: 18px 22px 0 #171815;
+    }
+    .art-square::before {
+      position: absolute;
+      width: 155px; height: 155px;
+      border: 1px solid #d7f36a99;
+      border-radius: 50%;
+      content: "";
+    }
+    .art-square::after {
+      position: absolute;
+      width: 104px; height: 104px;
+      border: 1px solid #d7f36a99;
+      border-radius: 50%;
+      content: "";
+    }
+    .art-type { z-index: 1; text-align: center; font-size: 45px; font-weight: 800; line-height: .8; letter-spacing: -.12em; }
+    .art-type small { display: block; margin-top: 13px; font-size: 9px; letter-spacing: .22em; }
+    .art-label {
+      position: absolute;
+      z-index: 2;
+      padding: 11px 14px;
+      background: var(--lime);
+      color: var(--ink);
+      font-size: 9px;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .art-label.one { top: 45px; right: 4px; transform: rotate(7deg); }
+    .art-label.two { bottom: 36px; left: 3px; transform: rotate(-6deg); }
+    .spark {
+      position: absolute; top: 31px; left: 43px;
+      color: var(--blue); font-family: var(--serif); font-size: 46px;
+    }
+
+    .section { padding-block: 106px; border-top: 1px solid var(--line); }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 42px;
+    }
+    .eyebrow { color: var(--muted); }
+    h2 {
+      margin: 15px 0 0;
+      font-size: clamp(38px, 5vw, 65px);
+      line-height: .98;
+      letter-spacing: -.075em;
+      font-weight: 550;
+    }
+    .section-note { max-width: 270px; margin: 0 0 3px; color: var(--muted); font-size: 13px; line-height: 1.65; }
+
+    .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 24px; }
+    .project { min-width: 0; }
+    .project:nth-child(even) { margin-top: 68px; }
+    .project-visual {
+      position: relative;
+      min-height: 320px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .project-visual::before, .project-visual::after { position: absolute; z-index: -1; content: ""; }
+    .visual-citrus { background: #e8a64d; }
+    .visual-citrus::before {
+      width: 230px; height: 230px; border-radius: 50%;
+      background: #f4d284; box-shadow: 24px 12px 0 #d6733a, -24px -11px 0 #f4d284;
+    }
+    .visual-citrus::after {
+      width: 1px; height: 360px; background: #ac542e;
+      transform: rotate(48deg); box-shadow: 0 0 0 1px #ac542e;
+    }
+    .citrus-label {
+      padding: 20px 24px;
+      background: #f6f0dc;
+      color: #274c37;
+      text-align: center;
+      transform: rotate(-5deg);
+      box-shadow: 8px 10px 0 #252b23;
+    }
+    .citrus-label b { display: block; font-family: var(--serif); font-size: 38px; line-height: .9; font-weight: 400; letter-spacing: -.07em; }
+    .citrus-label span { display: block; margin-top: 10px; font-size: 8px; letter-spacing: .2em; }
+    .visual-form { background: #c9d2c0; }
+    .visual-form::before {
+      width: 205px; height: 265px; border-radius: 48% 48% 20px 20px;
+      background: #ece9de; border: 1px solid #657363;
+      box-shadow: 22px 19px 0 #aab79e;
+    }
+    .form-bottle {
+      position: relative; width: 75px; height: 125px; margin-top: 60px;
+      border: 1px solid #60715e; border-radius: 13px 13px 20px 20px;
+      background: #a7b799; text-align: center;
+    }
+    .form-bottle::before { position: absolute; width: 22px; height: 28px; left: 25px; top: -27px; background: #60715e; content: ""; }
+    .form-bottle span { display: block; margin-top: 43px; color: #344333; font-family: var(--serif); font-size: 13px; }
+    .visual-sound { background: #f4c3ce; }
+    .visual-sound::before {
+      width: 245px; height: 245px; border-radius: 50%;
+      background: #f4e3d4; box-shadow: 0 0 0 15px #e98fa5, 0 0 0 30px #f4c3ce, 0 0 0 31px #b54361;
+    }
+    .sound-poster { color: #b54361; text-align: center; transform: rotate(8deg); }
+    .sound-poster b { display: block; font-family: var(--serif); font-size: 48px; font-weight: 400; letter-spacing: -.1em; }
+    .sound-poster span { font-size: 9px; font-weight: 700; letter-spacing: .24em; }
+    .visual-object { background: #5057a6; }
+    .visual-object::before {
+      width: 230px; height: 230px; border: 1px solid #e8e4d6;
+      border-radius: 50%; box-shadow: 0 0 0 23px #5057a6, 0 0 0 24px #e8e4d6;
+    }
+    .object-star { color: #e9e3ce; font-family: var(--serif); font-size: 170px; line-height: 1; }
+    .project-info { display: flex; justify-content: space-between; gap: 18px; padding-top: 17px; }
+    .project-info h3 { margin: 0; font-size: 17px; letter-spacing: -.04em; }
+    .project-info p { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+    .project-year { color: var(--muted); font-size: 11px; }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12%; align-items: start; }
+    .about-copy { max-width: 520px; }
+    .about-copy p { margin: 0 0 20px; color: #55574f; font-size: 16px; line-height: 1.8; }
+    .about-copy p strong { color: var(--ink); font-weight: 650; }
+    .facts { border-top: 1px solid var(--line); }
+    .fact { display: flex; justify-content: space-between; gap: 16px; padding: 17px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .fact span:first-child { color: var(--muted); }
+    .fact span:last-child { font-weight: 650; text-align: right; }
+    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 68px; }
+    .service { min-height: 186px; padding: 23px; border: 1px solid var(--line); }
+    .service-num { color: var(--blue); font-family: var(--serif); font-size: 20px; font-style: italic; }
+    .service h3 { margin: 29px 0 9px; font-size: 16px; letter-spacing: -.04em; }
+    .service p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+
+    .quote-section { padding-block: 84px; background: var(--lime); }
+    .quote-inner { max-width: 880px; margin-inline: auto; text-align: center; }
+    .quote-mark { color: var(--blue); font-family: var(--serif); font-size: 58px; line-height: .7; }
+    blockquote { margin: 23px 0; font-family: var(--serif); font-size: clamp(25px, 4vw, 43px); line-height: 1.2; letter-spacing: -.04em; }
+    .quote-credit { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+
+    .contact { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: end; padding-block: 110px; }
+    .contact h2 { max-width: 680px; font-size: clamp(52px, 8vw, 100px); }
+    .contact h2 em { color: var(--blue); font-family: var(--serif); font-weight: 400; }
+    .contact-side { padding-bottom: 7px; }
+    .contact-side p { max-width: 300px; margin: 0 0 22px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .email-link { display: inline-block; padding-bottom: 6px; border-bottom: 1px solid var(--ink); font-size: 14px; font-weight: 650; }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 22px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 10px;
+    }
+    .footer-links { display: flex; gap: 20px; }
+    .footer a:hover { color: var(--blue); }
+
+    @media (max-width: 760px) {
+      :root { --page: min(100% - 40px, 560px); }
+      .topbar { height: 70px; }
+      .menu-toggle { display: block; }
+      .nav {
+        position: absolute; z-index: 5; top: 69px; left: 0; right: 0;
+        display: none; align-items: stretch; gap: 0;
+        padding: 10px 20px 20px; border-bottom: 1px solid var(--line);
+        background: var(--paper);
+      }
+      .nav.is-open { display: flex; flex-direction: column; }
+      .nav a { padding: 14px 0; }
+      .nav .nav-contact { align-self: flex-start; margin-top: 7px; padding: 12px 17px; }
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 10px; padding-block: 70px 58px; }
+      h1 { margin-top: 24px; font-size: clamp(62px, 14vw, 96px); }
+      .hero-copy { font-size: 15px; }
+      .hero-art { min-height: 340px; margin-top: 6px; }
+      .orbit { width: 320px; }
+      .art-square { width: 195px; }
+      .art-type { font-size: 38px; }
+      .spark { top: 20px; left: 10px; }
+      .art-label.one { right: 0; }
+      .section { padding-block: 75px; }
+      .section-heading { align-items: start; flex-direction: column; margin-bottom: 30px; }
+      .section-note { max-width: 360px; }
+      .work-grid { grid-template-columns: 1fr; gap: 32px; }
+      .project:nth-child(even) { margin-top: 0; }
+      .project-visual { min-height: 290px; }
+      .about-grid { grid-template-columns: 1fr; gap: 34px; }
+      .about-copy p { font-size: 15px; }
+      .services { grid-template-columns: 1fr; gap: 10px; margin-top: 43px; }
+      .service { min-height: 155px; }
+      .service h3 { margin-top: 20px; }
+      .quote-section { padding-block: 65px; }
+      .contact { grid-template-columns: 1fr; gap: 28px; padding-block: 75px; }
+      .contact h2 { font-size: clamp(58px, 13vw, 88px); }
+    }
+    @media (max-width: 420px) {
+      :root { --page: calc(100% - 32px); }
+      .hero-actions { gap: 18px; }
+      .button { min-height: 46px; padding-inline: 16px; }
+      .project-visual { min-height: 255px; }
+      .footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="wordmark" href="#home" aria-label="Mira Lane home">mira lane<span>®</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main navigation">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a class="nav-contact" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="home">
+      <div class="hero-content">
+        <div class="availability">Independent designer · Available for select projects</div>
+        <h1>Good design<br>makes you <em>feel.</em></h1>
+        <p class="hero-copy">I’m Mira, a graphic designer and art director building distinctive identities for people with something to say.</p>
+        <div class="hero-actions">
+          <a class="button" href="#work">Explore my work <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#about">A little about me ↗</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Abstract blue and lime graphic artwork">
+        <div class="orbit"></div>
+        <span class="spark" aria-hidden="true">✳</span>
+        <div class="art-square">
+          <div class="art-type">MAKE<br>ROOM<small>FOR GOOD THINGS</small></div>
+        </div>
+        <span class="art-label one">Ideas with feeling</span>
+        <span class="art-label two">Design for real life · 2025</span>
+      </div>
+    </section>
+
+    <section class="wrap section" id="work">
+      <div class="section-heading">
+        <div><div class="eyebrow">01 / Selected work</div><h2>A few things<br>I've made.</h2></div>
+        <p class="section-note">A collection of identities, packaging, and visual worlds made with good people.</p>
+      </div>
+      <div class="work-grid">
+        <article class="project">
+          <div class="project-visual visual-citrus" aria-label="Citrus-inspired packaging design for Sunday Market">
+            <div class="citrus-label"><b>Sunday<br>Market</b><span>GOOD THINGS GROWN SLOWLY</span></div>
+          </div>
+          <div class="project-info"><div><h3>Sunday Market</h3><p>Brand identity · Packaging</p></div><span class="project-year">2025</span></div>
+        </article>
+        <article class="project">
+          <div class="project-visual visual-form" aria-label="Minimal skincare bottle design for Form & Field">
+            <div class="form-bottle"><span>form<br>& field</span></div>
+          </div>
+          <div class="project-info"><div><h3>Form &amp; Field</h3><p>Strategy · Identity · Packaging</p></div><span class="project-year">2024</span></div>
+        </article>
+        <article class="project">
+          <div class="project-visual visual-sound" aria-label="Vibrant circular poster design for Soft Sounds">
+            <div class="sound-poster"><b>soft<br>sounds</b><span>A SMALL FESTIVAL FOR BIG FEELINGS</span></div>
+          </div>
+          <div class="project-info"><div><h3>Soft Sounds</h3><p>Art direction · Campaign</p></div><span class="project-year">2024</span></div>
+        </article>
+        <article class="project">
+          <div class="project-visual visual-object" aria-label="Abstract star-shaped art for Common Object">
+            <div class="object-star" aria-hidden="true">✳</div>
+          </div>
+          <div class="project-info"><div><h3>Common Object</h3><p>Visual identity · Digital</p></div><span class="project-year">2023</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="about">
+      <div class="about-grid">
+        <div>
+          <div class="eyebrow">02 / A little about me</div>
+          <h2>Thoughtful<br>by nature.<br><em style="font-family: var(--serif); color: var(--blue); font-weight: 400;">Curious always.</em></h2>
+        </div>
+        <div class="about-copy">
+          <p>I’m an independent designer partnering with <strong>small teams, thoughtful founders, and ambitious brands</strong> to turn big ideas into clear, memorable visuals.</p>
+          <p>From the first sketch to the final details, I believe the best design feels considered, a little unexpected, and completely right for you.</p>
+          <div class="facts">
+            <div class="fact"><span>Based in</span><span>Brooklyn, NY · Working everywhere</span></div>
+            <div class="fact"><span>Experience</span><span>8 years &amp; counting</span></div>
+            <div class="fact"><span>Good at</span><span>Making the complex feel simple</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="services" id="services">
+        <article class="service"><span class="service-num">01</span><h3>Brand identity</h3><p>Strategy, naming, visual identity, and guidelines built to grow with you.</p></article>
+        <article class="service"><span class="service-num">02</span><h3>Packaging &amp; print</h3><p>Tactile, thoughtful design that earns a second look on the shelf and in the hand.</p></article>
+        <article class="service"><span class="service-num">03</span><h3>Art direction</h3><p>A clear visual point of view for your campaign, content, or next big idea.</p></article>
+      </div>
+    </section>
+
+    <section class="quote-section" aria-label="Client testimonial">
+      <div class="wrap quote-inner">
+        <div class="quote-mark" aria-hidden="true">“</div>
+        <blockquote>Mira has that rare ability to really listen, then create something that feels more like us than we knew how to ask for.</blockquote>
+        <div class="quote-credit">Jamie Chen · Founder, Sunday Market</div>
+      </div>
+    </section>
+
+    <section class="wrap contact" id="contact">
+      <div>
+        <div class="eyebrow">03 / Your turn</div>
+        <h2>Have a good<br>one in <em>mind?</em></h2>
+      </div>
+      <div class="contact-side">
+        <p>Tell me what you're dreaming up. I'm always up for a thoughtful conversation and a very good coffee.</p>
+        <a class="email-link" href="mailto:hello@miralane.design">hello@miralane.design ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>© 2025 Mira Lane. Made with intention.</span>
+    <div class="footer-links">
+      <a href="mailto:hello@miralane.design">Email</a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const siteNav = document.querySelector("#site-nav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      siteNav.classList.toggle("is-open", !isOpen);
+    });
+
+    siteNav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuToggle.setAttribute("aria-expanded", "false");
+        siteNav.classList.remove("is-open");
+      }
+    });
+  </script>
+</body>
+</html>
